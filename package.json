@@ -1,0 +1,19 @@
+{
+  "name": "expense-web",
+  "version": "1.0.0",
+  "description": "Smart Personal & Group Expense Tracker",
+  "private": true,
+  "scripts": {
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^1.4.1"
+  },
+  "keywords": [
+    "expense-tracker",
+    "budget",
+    "splitwise"
+  ],
+  "author": "",
+  "license": "ISC"
+}
