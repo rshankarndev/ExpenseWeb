@@ -1,0 +1,9 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.example.expense",
+    "sha256_cert_fingerprints":
+    ["5E:C9:95:C3:46:A5:49:28:3C:4A:34:D9:E3:0F:73:CF:8D:BC:84:B7:AE:99:8E:02:35:B2:7A:44:EB:39:B9:22"]
+  }
+}]

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Optimization: Prevent bots from indexing these dynamic invite links so it doesn't affect your main domain's SEO -->
+    <meta name="robots" content="noindex, nofollow">
+    <title>Join Group - ExpenseApp</title>
+    <!-- Open Graph tags for WhatsApp / Telegram previews -->
+    <meta property="og:title" content="You've been invited to join a group!" />
+    <meta property="og:description" content="Join your friends on ExpenseApp to manage shared expenses." />
+    <!-- TODO: Add og:image for preview thumbnail -->
+    
+    <script>
+        window.onload = function() {
+            // Extract the token from the URL (e.g., /join/XYZ123 -> XYZ123)
+            var pathParts = window.location.pathname.split('/');
+            var token = pathParts[pathParts.length - 1];
+            
+            if (!token || token === "join") {
+                document.body.innerHTML = "<h1>Invalid Invite Link</h1>";
+                return;
+            }
+
+            // Android App Intent URL
+            var intentUrl = "intent://join/" + token + "#Intent;scheme=https;package=com.example.expense;end";
+            
+            // Try to open the app directly
+            window.location.href = intentUrl;
+
+            // If the app doesn't open within 1.5 seconds, redirect to Play Store with referrer
+            setTimeout(function() {
+                var playStoreUrl = "https://play.google.com/store/apps/details?id=com.example.expense&referrer=invite_token%3D" + token;
+                window.location.href = playStoreUrl;
+            }, 1500);
+        };
+    </script>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding: 50px;">
+    <h2>Opening ExpenseApp...</h2>
+    <p>If you are not redirected automatically, <a href="#" onclick="window.location.reload()">click here</a>.</p>
+</body>
+</html>
