@@ -1,43 +1,156 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- SEO Optimization: Prevent bots from indexing these dynamic invite links so it doesn't affect your main domain's SEO -->
+    <!-- Prevent bots from indexing dynamic invite links -->
     <meta name="robots" content="noindex, nofollow">
-    <title>Join Group - ExpenseApp</title>
+    <title>Join Group · Expensave</title>
+
     <!-- Open Graph tags for WhatsApp / Telegram previews -->
     <meta property="og:title" content="You've been invited to join a group!" />
-    <meta property="og:description" content="Join your friends on ExpenseApp to manage shared expenses." />
-    <!-- TODO: Add og:image for preview thumbnail -->
-    
+    <meta property="og:description" content="Join your friends on Expensave to manage shared expenses." />
+
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+        body.join-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background-color: var(--color-bg);
+        }
+
+        .join-card {
+            width: 100%;
+            max-width: 420px;
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-outline);
+            border-radius: 24px;
+            padding: 36px 28px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .join-brand {
+            display: inline-block;
+            font-family: 'Nunito', var(--font-sans);
+            font-weight: 800;
+            font-size: 1.3rem;
+            letter-spacing: -0.02em;
+            color: var(--color-text);
+            margin-bottom: 22px;
+        }
+
+        .join-title {
+            font-size: 1.55rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+        }
+
+        .join-text {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--color-text-muted);
+            margin-bottom: 26px;
+        }
+
+        .join-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .join-btn {
+            width: 100%;
+            height: 48px;
+        }
+
+        .join-note {
+            margin-top: 18px;
+            font-size: 0.78rem;
+            color: var(--color-text-muted);
+        }
+    </style>
+</head>
+<body class="join-page">
+    <main class="join-card">
+        <a href="https://expensave.in/" class="join-brand">Expensave</a>
+        <h1 class="join-title">You've been invited</h1>
+        <p class="join-text">Join your group on Expensave and start splitting expenses with friends.</p>
+
+        <div class="join-actions">
+            <a id="open-app" class="btn btn-filled join-btn" href="#">Open in app</a>
+            <a id="download-app" class="btn btn-outlined join-btn" href="https://github.com/rshankarndev/ExpenseWeb/releases/download/v1.0.0/expensave-v1.0.0.apk" download>Download app</a>
+        </div>
+
+        <p class="join-note" id="join-status">Checking your invite…</p>
+    </main>
+
     <script>
-        window.onload = function() {
-            // Extract the token from the URL (e.g., /join/XYZ123 -> XYZ123)
-            var pathParts = window.location.pathname.split('/');
-            var token = pathParts[pathParts.length - 1];
-            
+        (function () {
+            var APK_URL = "https://github.com/rshankarndev/ExpenseWeb/releases/download/v1.0.0/expensave-v1.0.0.apk";
+            var PACKAGE = "com.example.expense";
+            var HOST = "expensave.in";
+            var FALLBACK_DELAY = 2200;
+
+            var status = document.getElementById("join-status");
+            var openBtn = document.getElementById("open-app");
+            var downloadBtn = document.getElementById("download-app");
+
+            downloadBtn.href = APK_URL;
+
+            // Extract the invite token from /join/<token>
+            var parts = window.location.pathname.split("/").filter(Boolean);
+            var token = parts[parts.length - 1];
+
             if (!token || token === "join") {
-                document.body.innerHTML = "<h1>Invalid Invite Link</h1>";
+                status.textContent = "This invite link looks invalid. Please ask your friend for a new one.";
+                openBtn.style.display = "none";
                 return;
             }
 
-            // Android App Intent URL
-            var intentUrl = "intent://join/" + token + "#Intent;scheme=https;package=com.example.expense;end";
-            
-            // Try to open the app directly
-            window.location.href = intentUrl;
+            var intentUrl =
+                "intent://" + HOST + "/join/" + encodeURIComponent(token) +
+                "#Intent;scheme=https;package=" + PACKAGE +
+                ";S.browser_fallback_url=" + encodeURIComponent(APK_URL) +
+                ";end";
 
-            // If the app doesn't open within 1.5 seconds, redirect to Play Store with referrer
-            setTimeout(function() {
-                var playStoreUrl = "https://play.google.com/store/apps/details?id=com.example.expense&referrer=invite_token%3D" + token;
-                window.location.href = playStoreUrl;
-            }, 1500);
-        };
+            openBtn.href = intentUrl;
+
+            var isAndroid = /android/i.test(navigator.userAgent);
+            if (!isAndroid) {
+                status.textContent = "Open this invite on your Android phone to join the group.";
+                openBtn.style.display = "none";
+                return;
+            }
+
+            status.textContent = "Opening Expensave…";
+            var leftPage = false;
+
+            function markLeft() {
+                if (document.visibilityState === "hidden") leftPage = true;
+            }
+            document.addEventListener("visibilitychange", markLeft);
+            window.addEventListener("pagehide", function () { leftPage = true; });
+            window.addEventListener("blur", function () { leftPage = true; });
+
+            // Try to hand off to the installed app (a tap on "Open in app" is the reliable path)
+            try {
+                window.location.href = intentUrl;
+            } catch (e) {
+                /* browsers may block programmatic intents; the button below still works */
+            }
+
+            // If the app never took over, fall back to the direct APK download (never Play Store)
+            window.setTimeout(function () {
+                if (leftPage || document.visibilityState === "hidden") return;
+                status.textContent = "App not opened — starting the download instead.";
+                window.location.href = APK_URL;
+            }, FALLBACK_DELAY);
+        })();
     </script>
-</head>
-<body style="font-family: sans-serif; text-align: center; padding: 50px;">
-    <h2>Opening ExpenseApp...</h2>
-    <p>If you are not redirected automatically, <a href="#" onclick="window.location.reload()">click here</a>.</p>
 </body>
 </html>
