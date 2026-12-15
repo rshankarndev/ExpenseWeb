@@ -4,7 +4,6 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initAndroidDetection();
-  initTheme();
   initMobileMenu();
   initFAQs();
   initNewsletterForm();
@@ -20,46 +19,6 @@ function initAndroidDetection() {
   if (isAndroid) {
     document.documentElement.classList.add('is-android');
   }
-}
-
-// ==========================================
-// 1. THEME MANAGEMENT (LIGHT / DARK)
-// ==========================================
-function initTheme() {
-  const themeToggleBtns = document.querySelectorAll('.theme-toggle-btn');
-  const savedTheme = localStorage.getItem('expensave-theme');
-  
-  if (savedTheme) {
-    document.documentElement.setAttribute('data-theme', savedTheme);
-    updateThemeIcons(savedTheme);
-  } else {
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initialTheme = prefersDark ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', initialTheme);
-    updateThemeIcons(initialTheme);
-  }
-
-  themeToggleBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const currentTheme = document.documentElement.getAttribute('data-theme');
-      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      
-      document.documentElement.setAttribute('data-theme', newTheme);
-      localStorage.setItem('expensave-theme', newTheme);
-      updateThemeIcons(newTheme);
-    });
-  });
-}
-
-function updateThemeIcons(theme) {
-  const icons = document.querySelectorAll('.theme-toggle-btn .material-symbols-outlined');
-  icons.forEach(icon => {
-    if (theme === 'dark') {
-      icon.textContent = 'light_mode';
-    } else {
-      icon.textContent = 'dark_mode';
-    }
-  });
 }
 
 // ==========================================
@@ -92,22 +51,63 @@ function initMobileMenu() {
 }
 
 // ==========================================
-// 3. ACCORDION FAQs
+// 3. ACCORDION FAQs (SMOOTH HEIGHT ANIMATION)
 // ==========================================
 function initFAQs() {
-  const faqQuestions = document.querySelectorAll('.faq-question');
-  
-  faqQuestions.forEach(question => {
+  const faqItems = document.querySelectorAll('.faq-item');
+
+  function openAnswer(item) {
+    const answer = item.querySelector('.faq-answer');
+    if (!answer) return;
+
+    item.classList.add('active');
+    const targetHeight = answer.scrollHeight;
+    answer.style.height = targetHeight + 'px';
+
+    const onEnd = (e) => {
+      if (e.propertyName !== 'height') return;
+      if (item.classList.contains('active')) {
+        answer.style.height = 'auto';
+      }
+      answer.removeEventListener('transitionend', onEnd);
+    };
+    answer.addEventListener('transitionend', onEnd);
+  }
+
+  function closeAnswer(item) {
+    const answer = item.querySelector('.faq-answer');
+    if (!answer) return;
+
+    // Lock the current height first so the collapse animates smoothly
+    answer.style.height = answer.scrollHeight + 'px';
+    void answer.offsetHeight;
+    item.classList.remove('active');
+    answer.style.height = '0px';
+  }
+
+  faqItems.forEach(item => {
+    const question = item.querySelector('.faq-question');
+    const answer = item.querySelector('.faq-answer');
+    if (!question || !answer) return;
+
+    // Reflect the initial open state without animating on page load
+    if (item.classList.contains('active')) {
+      answer.style.height = 'auto';
+    }
+
     question.addEventListener('click', () => {
-      const item = question.parentElement;
       const isActive = item.classList.contains('active');
-      
-      document.querySelectorAll('.faq-item').forEach(el => {
-        el.classList.remove('active');
+
+      faqItems.forEach(other => {
+        if (other !== item && other.classList.contains('active')) {
+          closeAnswer(other);
+        }
       });
 
-      if (!isActive) {
-        item.classList.add('active');
+      if (isActive) {
+        closeAnswer(item);
+      } else {
+        openAnswer(item);
       }
     });
   });

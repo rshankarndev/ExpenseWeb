@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&family=EB+Garamond:ital,wght@1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap');
 
 /* ==========================================
@@ -68,7 +69,7 @@ html {
 }
 
 body {
-  font-family: var(--font-sans);
+  font-family: 'Nunito', var(--font-sans);
   background-color: var(--color-bg);
   color: var(--color-text);
   line-height: 1.6;
@@ -119,7 +120,7 @@ ul {
    TYPOGRAPHY
    ========================================== */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-sans);
+  font-family: inherit;
   font-weight: 500; /* Clean medium headers like wispr/google */
   line-height: 1.2;
   color: var(--color-text);
@@ -152,9 +153,11 @@ h1, h2, h3, h4, h5, h6 {
   padding: 0 24px;
   height: 48px;
   border-radius: 9999px; /* Pill button */
-  font-family: var(--font-sans);
-  font-weight: 500;
+  font-family: 'Nunito', var(--font-sans);
+  font-weight: 600;
   font-size: 0.9rem;
+  line-height: 1;
+  letter-spacing: 0;
   border: none;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -194,34 +197,37 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ==========================================
-   FLOATING CAPSULE NAVIGATION HEADER
+   SITE HEADER
    ========================================== */
-.floating-nav {
-  position: fixed;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 90%;
-  max-width: 1200px;
-  height: 60px;
-  background-color: var(--nav-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--nav-border);
-  border-radius: 9999px; /* Capsule shape */
+.site-header {
+  position: sticky;
+  top: 0;
   z-index: 1000;
+  width: 100%;
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--nav-border);
+  transition: background-color 0.4s, border-color 0.4s;
+}
+
+.header-inner {
+  width: 100%;
+  max-width: 1200px;
+  height: 80px;
+  margin: 0 auto;
+  padding: 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 24px;
-  box-shadow: var(--shadow-sm);
-  transition: background-color 0.4s, border-color 0.4s;
+  gap: 32px;
 }
 
 .logo-container {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
+  flex-shrink: 0;
 }
 
 .logo-icon {
@@ -242,89 +248,32 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .logo-text {
-  font-size: 1rem;
-  font-weight: 500;
+  font-family: 'Nunito', var(--font-sans);
+  font-size: 1.45rem;
+  font-weight: 800;
   color: var(--color-text);
-  letter-spacing: -0.5px;
-}
-
-.badge-beta {
-  font-size: 0.625rem; /* 10px */
-  font-weight: 600;
-  text-transform: uppercase;
-  background-color: var(--color-primary-container);
-  color: var(--color-primary);
-  border: 1px solid var(--color-primary-outline);
-  padding: 1px 6px;
-  border-radius: 9999px;
-  margin-left: 2px;
-  letter-spacing: 0.05em;
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  transition: background-color 0.4s, border-color 0.4s, color 0.4s;
-}
-
-/* Pulsing dot indicator inside the beta badge */
-.badge-beta::before {
-  content: '';
-  width: 4px;
-  height: 4px;
-  background-color: var(--color-primary);
-  border-radius: 50%;
-  display: inline-block;
-  animation: pulse-dot 1.5s infinite ease-in-out;
-}
-
-@keyframes pulse-dot {
-  0%, 100% { opacity: 0.3; transform: scale(0.8); }
-  50% { opacity: 1; transform: scale(1.2); }
+  letter-spacing: -0.02em;
+  line-height: 1;
 }
 
 .navbar-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 34px;
 }
 
 .navbar-link {
-  position: relative;
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-family: 'Nunito', var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
   color: var(--color-text-muted);
-  transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  padding: 4px 0;
+  transition: color 0.25s ease;
 }
 
-.navbar-link::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background-color: var(--color-primary);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.navbar-link:hover {
-  color: var(--color-text);
-}
-
-.navbar-link:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
+.navbar-link:hover,
 .navbar-link.active {
   color: var(--color-text);
-}
-
-.navbar-link.active::after {
-  transform: scaleX(1);
-  background-color: var(--color-text);
 }
 
 .navbar-actions {
@@ -333,23 +282,11 @@ h1, h2, h3, h4, h5, h6 {
   gap: 12px;
 }
 
-.theme-toggle-btn {
-  background: transparent;
-  color: var(--color-text);
-  border: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.theme-toggle-btn:hover {
-  background-color: var(--color-bg-alt);
-  transform: scale(1.1) rotate(15deg);
+.nav-download-btn {
+  height: 40px;
+  padding: 0 24px;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .mobile-menu-btn {
@@ -361,6 +298,14 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @media (max-width: 768px) {
+  .header-inner {
+    height: 64px;
+    padding: 0 16px;
+    gap: 12px;
+  }
+  .logo-text {
+    font-size: 1.3rem;
+  }
   .navbar-links {
     display: none;
   }
@@ -372,17 +317,17 @@ h1, h2, h3, h4, h5, h6 {
 /* Mobile Nav Panel */
 .mobile-nav-panel {
   position: fixed;
-  top: 90px;
+  top: 76px;
   left: 50%;
   transform: translateX(-50%) translateY(-20px);
   width: 90%;
   background-color: var(--color-surface);
   border: 1px solid var(--color-outline);
-  border-radius: 20px;
-  padding: 24px;
+  border-radius: 16px;
+  padding: 20px 24px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
   z-index: 999;
   opacity: 0;
   pointer-events: none;
@@ -412,8 +357,9 @@ h1, h2, h3, h4, h5, h6 {
    HERO / MAIN VIEW
    ========================================== */
 .hero-section {
-  min-height: 100vh;
-  padding: 120px 0 80px 0; /* Tighter padding to prevent content clipping */
+  font-family: var(--font-sans);
+  min-height: calc(100vh - 80px);
+  padding: 72px 0 80px 0; /* Sticky header handles the top offset */
   display: flex;
   align-items: center;
   text-align: left;
@@ -510,6 +456,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .hero-description {
+  font-family: 'Nunito', var(--font-sans);
   max-width: 580px;
   font-size: 1.15rem;
   color: var(--color-text-muted);
@@ -528,7 +475,7 @@ h1, h2, h3, h4, h5, h6 {
 @media (max-width: 768px) {
   .hero-section {
     min-height: auto; /* Allow natural scrolling stack on mobile viewports */
-    padding: 120px 0 60px 0;
+    padding: 40px 0 60px 0;
     text-align: center;
   }
 
@@ -695,33 +642,42 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.9rem;
-  font-weight: 500;
+  gap: 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
   cursor: pointer;
   user-select: none;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color 0.25s ease;
 }
 
 .faq-question:hover {
   color: var(--color-primary);
-  padding-left: 8px;
 }
 
 .faq-answer {
-  padding: 0 4px 20px 4px;
-  font-size: 0.85rem;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
-  display: none;
   line-height: 1.7;
+  transition: height 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.3s ease;
+}
+
+.faq-answer-inner {
+  padding: 0 4px 20px;
 }
 
 .faq-item.active .faq-answer {
-  display: block;
+  opacity: 1;
 }
 
 .faq-icon {
-  transition: transform 0.25s;
   font-size: 18px;
+  color: var(--color-text-muted);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.25s ease;
 }
 
 .faq-item.active .faq-icon {
@@ -740,6 +696,7 @@ h1, h2, h3, h4, h5, h6 {
   border-top: 1px solid var(--color-outline);
   padding: 80px 0 40px 0;
   font-size: 0.8rem;
+  overflow: hidden;
   transition: background-color 0.4s, border-color 0.4s;
 }
 
@@ -824,7 +781,7 @@ h1, h2, h3, h4, h5, h6 {
   outline: none;
   padding-left: 16px;
   color: var(--color-text);
-  font-family: var(--font-sans);
+  font-family: 'Nunito', var(--font-sans);
   font-size: 0.8rem;
 }
 
@@ -872,8 +829,33 @@ h1, h2, h3, h4, h5, h6 {
   gap: 16px;
 }
 
+/* Giant brand wordmark at the very bottom (trendy footer signature) */
+.footer-wordmark {
+  margin-top: 48px;
+  margin-bottom: -0.05em;
+  font-size: min(16.8rem, 20vw);
+  font-weight: 600;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  text-align: center;
+  text-indent: 0.06em;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  background-image: linear-gradient(180deg, var(--color-text) 20%, rgba(0, 0, 0, 0) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (max-width: 768px) {
+  .footer-wordmark {
+    margin-top: 32px;
+  }
+}
+
 /* ==========================================
-   STORE BADGE BUTTONS (PIXEL PERFECT)
+   DOWNLOAD BUTTONS
    ========================================== */
 .store-badges {
   display: flex;
@@ -883,94 +865,17 @@ h1, h2, h3, h4, h5, h6 {
   flex-wrap: wrap;
 }
 
-.badge-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background-color: #000000;
-  color: #ffffff;
-  border-radius: 12px;
-  padding: 8px 16px;
-  border: 1px solid #222222;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  min-width: 152px;
-  height: 48px;
-  text-align: left;
+.footer-download-btn {
+  height: 46px;
+  padding: 0 28px;
+  font-size: 0.9rem;
 }
 
-.badge-btn:hover {
-  background-color: #111111;
-  border-color: var(--color-primary);
-  transform: scale(1.04);
-}
-
-/* =============================================
-   HERO GOOGLE PLAY BADGE
-   ============================================= */
-.hero-play-btn {
-  display: inline-block;
-  background: none;
-  border: none;
-  padding: 0;
-  margin: 0;
-  cursor: pointer;
-  text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
-  border-radius: 13px;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.2s ease,
-              filter 0.2s ease;
-}
-
-.hero-play-btn:hover {
-  transform: scale(1.05);
-  filter: drop-shadow(0 6px 18px rgba(0,0,0,0.35));
-}
-
-.hero-play-btn:active {
-  transform: scale(0.96);
-  filter: none;
-}
-
-.hero-play-btn .play-badge-img {
-  display: block;
-  height: 64px;
-  width: auto;
-  border-radius: 13px;
-}
-
-@media (max-width: 768px) {
-  .hero-play-btn .play-badge-img {
-    height: 54px;
-  }
-}
-
-.badge-logo svg {
-  width: 20px;
-  height: 20px;
-  display: block;
-}
-
-.badge-text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  line-height: 1.25;
-}
-
-.badge-subtitle {
-  font-size: 0.6rem;
-  text-transform: uppercase;
-  opacity: 0.7;
-  font-weight: 400;
-  letter-spacing: 0.2px;
-}
-
-.badge-title {
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: -0.2px;
+.hero-download-btn {
+  height: 54px;
+  padding: 0 36px;
+  font-size: 1.05rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 }
 
 /* Toast Message */
@@ -1004,7 +909,7 @@ h1, h2, h3, h4, h5, h6 {
    LEGAL HUB PAGE LAYOUT (legal.html) - GOOGLE/APPLE DEFAULT LEGAL TYPOGRAPHY
    ========================================== */
 .legal-hero {
-  padding-top: 130px;
+  padding-top: 70px;
   padding-bottom: 50px;
   background-color: var(--color-bg-alt);
   text-align: center;
@@ -1152,23 +1057,12 @@ h1, h2, h3, h4, h5, h6 {
    ========================================== */
 /* Typography and footer responsiveness on Android/mobile screens */
 @media (max-width: 768px) {
-  /* Circular download button layout on small screen displays */
+  /* Compact download pill on small screens */
   .nav-download-btn {
-    width: 36px !important;
     height: 36px !important;
-    padding: 0 !important;
-    border-radius: 50% !important;
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .nav-download-btn .btn-text {
-    display: none !important;
-  }
-
-  .nav-download-btn .download-icon {
-    display: inline-block !important;
+    padding: 0 18px !important;
+    font-size: 0.82rem !important;
+    border-radius: 9999px !important;
   }
 
   body {
@@ -1215,18 +1109,10 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 0.95rem; /* 15.2px */
   }
 
-  /* Hero Play badge on mobile */
-  .hero-play-btn {
-    padding: 8px 16px 8px 12px;
-    gap: 9px;
-  }
-
-  .hero-play-btn .play-store-icon {
-    width: 18px;
-    height: 22px;
-  }
-
-  .hero-play-btn .play-btn-title {
-    font-size: 15px;
+  /* Hero download button on mobile */
+  .hero-download-btn {
+    height: 50px;
+    padding: 0 30px;
+    font-size: 1rem;
   }
 }

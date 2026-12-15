@@ -13,35 +13,29 @@
 <body>
 
   <!-- ==========================================
-       FLOATING CAPSULE NAVIGATION HEADER
+       SITE HEADER
        ========================================== -->
-  <header class="floating-nav" id="main-header">
-    <a href="index.html" class="logo-container">
-      <div class="logo-icon">E</div>
-      <span class="logo-text">Expensave</span>
-      <span class="badge-beta">Beta</span>
-    </a>
-
-    <!-- Desktop Links -->
-    <nav class="navbar-links">
-      <a href="index.html" class="navbar-link active">Home</a>
-      <a href="#features-section" class="navbar-link">Features</a>
-      <a href="#faq-section" class="navbar-link">FAQ</a>
-      <a href="legal.html" class="navbar-link">Legal Policies</a>
-    </nav>
-
-    <!-- Dynamic Actions -->
-    <div class="navbar-actions">
-      <button class="theme-toggle-btn" aria-label="Toggle dark mode">
-        <span class="material-symbols-outlined" style="font-size: 20px;">dark_mode</span>
-      </button>
-      <a href="#store-section" class="btn btn-filled nav-download-btn" style="height: 36px; padding: 0 24px; font-size: 0.8rem;" aria-label="Download App">
-        <span class="btn-text">Download</span>
-        <span class="material-symbols-outlined download-icon" style="display: none; font-size: 20px;">download</span>
+  <header class="site-header" id="main-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo-container">
+        <span class="logo-text">Expensave</span>
       </a>
-      <button class="mobile-menu-btn" aria-label="Toggle mobile menu">
-        <span class="material-symbols-outlined" style="font-size: 24px;">menu</span>
-      </button>
+
+      <!-- Desktop Links -->
+      <nav class="navbar-links">
+        <a href="index.html" class="navbar-link active">Home</a>
+        <a href="#features-section" class="navbar-link">Features</a>
+        <a href="#faq-section" class="navbar-link">FAQ</a>
+        <a href="legal.html" class="navbar-link">Legal Policies</a>
+      </nav>
+
+      <!-- Dynamic Actions -->
+      <div class="navbar-actions">
+        <a href="#store-section" class="btn btn-filled nav-download-btn" aria-label="Download">Download</a>
+        <button class="mobile-menu-btn" aria-label="Toggle mobile menu">
+          <span class="material-symbols-outlined" style="font-size: 24px;">menu</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -67,10 +61,8 @@
             Track expenses and split bills with friends. Fast, minimal, and secure.
           </p>
           <div class="hero-buttons">
-            <!-- Google Play Badge — official image -->
-            <a class="hero-play-btn" id="hero-gplay-btn" href="#" onclick="event.preventDefault(); showToast('Preparing Google Play download...', 'success')" aria-label="Get it on Google Play">
-              <img src="assets/google-play-badge.png" alt="Get it on Google Play" class="play-badge-img">
-            </a>
+            <!-- Download button -->
+            <button class="btn btn-filled hero-download-btn" type="button" aria-label="Download" onclick="showToast('Download coming soon — the app is currently in beta.', 'success')">Download</button>
           </div>
         </div>
         <div class="hero-phone-mockup">
@@ -159,7 +151,9 @@
               <span class="material-symbols-outlined faq-icon">expand_more</span>
             </div>
             <div class="faq-answer">
-              You choose. All transaction logs and group sheets are initially stored in your device's local sandbox for complete privacy. You can toggle real-time database sync to collaborate with friends.
+              <div class="faq-answer-inner">
+                You choose. All transaction logs and group sheets are initially stored in your device's local sandbox for complete privacy. You can toggle real-time database sync to collaborate with friends.
+              </div>
             </div>
           </div>
 
@@ -169,7 +163,9 @@
               <span class="material-symbols-outlined faq-icon">expand_more</span>
             </div>
             <div class="faq-answer">
-              Expensave features a multi-peer ledger engine similar to Splitwise. You add shared bills, select members, and the engine automatically calculates net balances and provides optimized transaction paths to settle debts.
+              <div class="faq-answer-inner">
+                Expensave features a multi-peer ledger engine similar to Splitwise. You add shared bills, select members, and the engine automatically calculates net balances and provides optimized transaction paths to settle debts.
+              </div>
             </div>
           </div>
 
@@ -179,7 +175,9 @@
               <span class="material-symbols-outlined faq-icon">expand_more</span>
             </div>
             <div class="faq-answer">
-              Navigate to App Settings and click "Export Backup". This creates an encrypted JSON or clean CSV file to back up locally or share with tax consultants.
+              <div class="faq-answer-inner">
+                Navigate to App Settings and click "Export Backup". This creates an encrypted JSON or clean CSV file to back up locally or share with tax consultants.
+              </div>
             </div>
           </div>
         </div>
@@ -204,18 +202,8 @@
             A beautiful, clean, and minimalist personal and group expense manager app. Fully compliant, private, and localized.
           </p>
           <div class="store-badges">
-            <!-- Google Play Badge -->
-            <button class="badge-btn" onclick="event.preventDefault(); showToast('Preparing Google Play download...', 'success')">
-              <span class="badge-logo" style="color: #ffffff;">
-                <svg viewBox="0 0 512 512" fill="currentColor">
-                  <path d="M325.3 234.3L104.6 14l280.8 161.2-60.1 59.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58-33.3-67.3 67.7 67.3 67.7 58-33.3c16.3-9.4 27.5-26.6 27.5-46.1s-11.2-36.7-27.5-46zM325.3 277.7l60.1 59.1L104.6 498l220.7-220.3z"/>
-                </svg>
-              </span>
-              <span class="badge-text">
-                <span class="badge-subtitle">Get it on</span>
-                <span class="badge-title">Google Play</span>
-              </span>
-            </button>
+            <!-- Download button -->
+            <button class="btn btn-filled footer-download-btn" type="button" aria-label="Download" onclick="showToast('Download coming soon — the app is currently in beta.', 'success')">Download</button>
           </div>
         </div>
 
@@ -259,6 +247,8 @@
           <a href="legal.html#cookies" class="footer-link">Cookies</a>
         </div>
       </div>
+
+      <div class="footer-wordmark" aria-hidden="true">Expensave</div>
     </div>
   </footer>
 
