@@ -114,17 +114,18 @@
                 return;
             }
 
+            var isDevInvite = window.location.pathname.indexOf("/dev-join/") === 0 || window.location.search.indexOf("dev=1") !== -1;
+            var joinPath = isDevInvite ? "/dev-join/" : "/join/";
+
             var intentUrl =
-                "intent://" + HOST + "/join/" + encodeURIComponent(token) +
-                "#Intent;scheme=https;package=" + PACKAGE +
+                "intent://" + HOST + joinPath + encodeURIComponent(token) +
+                "#Intent;scheme=https;package=" + (isDevInvite ? "com.example.expense.dev" : PACKAGE) +
                 ";S.browser_fallback_url=" + encodeURIComponent(APK_URL) +
                 ";end";
 
             var devIntentUrl =
-                "intent://" + HOST + "/join/" + encodeURIComponent(token) +
+                "intent://" + HOST + "/dev-join/" + encodeURIComponent(token) +
                 "#Intent;scheme=https;package=com.example.expense.dev;end";
-
-            var isDevInvite = window.location.search.indexOf("dev=1") !== -1;
 
             openBtn.href = intentUrl;
             openDevBtn.href = devIntentUrl;
@@ -135,7 +136,11 @@
                 openBtn.style.display = "none";
                 return;
             }
-            openDevBtn.style.display = "";
+            if (isDevInvite) {
+                openBtn.textContent = "Open in Expensave Dev";
+            } else {
+                openDevBtn.style.display = "";
+            }
 
             status.textContent = isDevInvite ? "Opening Expensave Dev…" : "Opening Expensave…";
             var leftPage = false;

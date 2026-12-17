@@ -3,6 +3,10 @@
     {
       "source": "/join/:token",
       "destination": "/join.html"
+    },
+    {
+      "source": "/dev-join/:token",
+      "destination": "/join.html"
     }
   ],
   "headers": [
