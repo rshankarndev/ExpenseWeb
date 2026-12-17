@@ -83,6 +83,7 @@
 
         <div class="join-actions">
             <a id="open-app" class="btn btn-filled join-btn" href="#">Open in app</a>
+            <a id="open-dev-app" class="btn btn-outlined join-btn" href="#" style="display:none;">Open in Expensave Dev</a>
             <a id="download-app" class="btn btn-outlined join-btn" href="https://github.com/rshankarndev/ExpenseWeb/releases/download/v1.2.0/expensave-v1.2.0.apk" download>Download app</a>
         </div>
 
@@ -98,6 +99,7 @@
 
             var status = document.getElementById("join-status");
             var openBtn = document.getElementById("open-app");
+            var openDevBtn = document.getElementById("open-dev-app");
             var downloadBtn = document.getElementById("download-app");
 
             downloadBtn.href = APK_URL;
@@ -118,7 +120,14 @@
                 ";S.browser_fallback_url=" + encodeURIComponent(APK_URL) +
                 ";end";
 
+            var devIntentUrl =
+                "intent://" + HOST + "/join/" + encodeURIComponent(token) +
+                "#Intent;scheme=https;package=com.example.expense.dev;end";
+
+            var isDevInvite = window.location.search.indexOf("dev=1") !== -1;
+
             openBtn.href = intentUrl;
+            openDevBtn.href = devIntentUrl;
 
             var isAndroid = /android/i.test(navigator.userAgent);
             if (!isAndroid) {
@@ -126,8 +135,9 @@
                 openBtn.style.display = "none";
                 return;
             }
+            openDevBtn.style.display = "";
 
-            status.textContent = "Opening Expensave…";
+            status.textContent = isDevInvite ? "Opening Expensave Dev…" : "Opening Expensave…";
             var leftPage = false;
 
             function markLeft() {
@@ -139,7 +149,7 @@
 
             // Try to hand off to the installed app (a tap on "Open in app" is the reliable path)
             try {
-                window.location.href = intentUrl;
+                window.location.href = isDevInvite ? devIntentUrl : intentUrl;
             } catch (e) {
                 /* browsers may block programmatic intents; the button below still works */
             }
@@ -147,6 +157,10 @@
             // If the app never took over, fall back to the direct APK download (never Play Store)
             window.setTimeout(function () {
                 if (leftPage || document.visibilityState === "hidden") return;
+                if (isDevInvite) {
+                    status.textContent = "Tap 'Open in Expensave Dev' above if it didn't open automatically.";
+                    return;
+                }
                 status.textContent = "App not opened — starting the download instead.";
                 window.location.href = APK_URL;
             }, FALLBACK_DELAY);
